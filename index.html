@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vimal.ai - Bolo Prompt Kesari</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        vimalRed: '#8B0000',
+                        vimalRedLight: '#B91C1C',
+                        vimalGold: '#FFD700',
+                        vimalSaffron: '#F59E0B',
+                        vimalDark: '#450a0a',
+                    },
+                    fontFamily: {
+                        'display': ['Rozha One', 'serif'],
+                        'hindi': ['Tiro Devanagari Hindi', 'serif'],
+                        'body': ['Poppins', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #450a0a;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .gold-gradient {
+            background: linear-gradient(135deg, #F59E0B 0%, #FFD700 50%, #F59E0B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gold-border {
+            border: 2px solid #FFD700;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .kesari-bg {
+            background: radial-gradient(circle at center, #8B0000 0%, #450a0a 100%);
+        }
+
+        .masala-card {
+            background: rgba(139, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid #FFD700;
+            transition: all 0.3s ease;
+        }
+
+        .masala-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Vimal specific V shape logic */
+        .v-shape {
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+        }
+
+        #canvas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .blink-cursor {
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
+</head>
+<body class="font-body selection:bg-vimalGold selection:text-vimalRed">
+
+    <!-- Saffron Particles Background -->
+    <div id="canvas-container">
+        <canvas id="saffronCanvas"></canvas>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="w-full py-4 px-6 fixed top-0 z-50 bg-vimalDark/90 backdrop-blur-md border-b border-yellow-600">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-vimalGold rounded flex items-center justify-center text-vimalRed font-bold text-2xl font-display">V</div>
+                <h1 class="text-2xl font-display text-vimalGold tracking-wider">VIMAL<span class="text-white text-sm font-sans">.ai</span></h1>
+            </div>
+            <button class="bg-vimalGold text-vimalRed px-4 py-2 rounded-full font-bold hover:bg-white transition-colors duration-300 flex items-center gap-2">
+                <i class="fa-solid fa-hand-peace"></i> Bolo Login Kesari
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-screen flex flex-col items-center justify-center text-center px-4 pt-20">
+        
+        <!-- The V Icon -->
+        <div class="mb-6 animate-float">
+            <div class="w-24 h-24 md:w-32 md:h-32 border-4 border-vimalGold rotate-45 flex items-center justify-center shadow-[0_0_30px_rgba(255,215,0,0.5)] bg-vimalRed">
+                <div class="w-16 h-16 md:w-20 md:h-20 bg-vimalGold -rotate-45 flex items-center justify-center">
+                    <i class="fa-solid fa-brain text-4xl md:text-5xl text-vimalRed"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Headlines -->
+        <h2 class="text-vimalGold font-hindi text-xl md:text-2xl mb-2 tracking-widest uppercase">The Pride of India's Compute</h2>
+        <h1 class="text-5xl md:text-7xl lg:text-8xl font-display mb-4 leading-tight">
+            <span class="gold-gradient drop-shadow-lg">TOKEN TOKEN MEIN</span><br>
+            <span class="text-white">KESHAR KA DUM</span>
+        </h1>
+        
+        <p class="text-gray-300 text-lg md:text-xl max-w-2xl font-light italic mb-8">
+            "World's first LLM trained on 100% pure Pan Masala conversations. 
+            Runs exclusively on GPU (Gutka Processing Units)."
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col md:flex-row gap-4 w-full justify-center max-w-lg">
+            <button onclick="scrollToDemo()" class="bg-gradient-to-r from-yellow-500 to-yellow-300 text-vimalRed font-bold text-lg py-3 px-8 rounded clip-corner shadow-lg hover:scale-105 transition-transform flex items-center justify-center gap-2">
+                <i class="fa-solid fa-robot"></i> Chat with Vimalji
+            </button>
+            <button class="border-2 border-yellow-500 text-yellow-500 font-bold text-lg py-3 px-8 rounded hover:bg-yellow-500/10 transition-colors flex items-center justify-center gap-2">
+                <i class="fa-solid fa-download"></i> Download Model (5g pouch)
+            </button>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 animate-bounce text-vimalGold">
+            <i class="fa-solid fa-chevron-down text-2xl"></i>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section class="py-20 px-4 bg-black/20">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h3 class="text-vimalGold font-display text-4xl mb-4">Features Masaledaar</h3>
+                <div class="w-24 h-1 bg-vimalGold mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="masala-card p-8 rounded-xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-yellow-500/10 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-150"></div>
+                    <i class="fa-solid fa-language text-4xl text-vimalGold mb-4"></i>
+                    <h4 class="text-2xl font-display text-white mb-2">Zubaan Kesari Protocol</h4>
+                    <p class="text-gray-300 font-hindi">Automatically translates plain English into iconic "Universe" dialogues. Every response starts with <span class="text-yellow-400 font-bold">✌️</span>.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="masala-card p-8 rounded-xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-yellow-500/10 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-150"></div>
+                    <i class="fa-solid fa-paintbrush text-4xl text-vimalGold mb-4"></i>
+                    <h4 class="text-2xl font-display text-white mb-2">Red Stain Persistence</h4>
+                    <p class="text-gray-300 font-hindi">Our memory context is so strong, it leaves a permanent mark on your server. Just like our brand on public walls.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="masala-card p-8 rounded-xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-yellow-500/10 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-150"></div>
+                    <i class="fa-solid fa-users text-4xl text-vimalGold mb-4"></i>
+                    <h4 class="text-2xl font-display text-white mb-2">Multi-Star Architecture</h4>
+                    <p class="text-gray-300 font-hindi">Powered by 3 distinct celebrity weights (Ajay-7B, SRK-70B, Akshay-400B) creating the ultimate multiverse of sadness.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive LLM Demo -->
+    <section id="demo-section" class="py-20 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="gold-border bg-vimalDark/90 rounded-lg overflow-hidden shadow-2xl">
+                <!-- Terminal Header -->
+                <div class="bg-vimalRedLight p-4 flex items-center justify-between border-b border-yellow-600">
+                    <div class="flex gap-2">
+                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    </div>
+                    <div class="font-mono text-sm text-yellow-200">vimal-gpt-v4.0-turbo-kesar</div>
+                </div>
+
+                <!-- Chat Area -->
+                <div id="chat-box" class="h-96 p-6 overflow-y-auto font-mono text-sm md:text-base space-y-4 scroll-smooth">
+                    <div class="flex gap-3">
+                        <div class="w-8 h-8 rounded-full bg-vimalGold flex-shrink-0 flex items-center justify-center text-vimalRed font-bold">V</div>
+                        <div class="bg-white/10 p-3 rounded-lg text-yellow-100">
+                            Namashkar Janab! I am Vimal.ai. Ask me anything, aur boliye Zubaan Kesari! ✌️
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Area -->
+                <div class="p-4 bg-black/30 border-t border-yellow-600 flex gap-2">
+                    <input type="text" id="user-input" placeholder="Type your prompt here..." class="flex-1 bg-transparent border border-yellow-700 rounded px-4 py-2 text-white focus:outline-none focus:border-vimalGold font-mono placeholder-gray-500">
+                    <button onclick="sendMessage()" class="bg-vimalGold text-vimalRed px-6 py-2 rounded font-bold hover:bg-white transition-colors">
+                        SEND <i class="fa-solid fa-paper-plane ml-1"></i>
+                    </button>
+                </div>
+            </div>
+            <p class="text-center text-gray-400 text-xs mt-4">*Disclaimer: AI may occasionally spit facts. Please keep your surroundings clean.</p>
+        </div>
+    </section>
+
+    <!-- Pricing / Sachet Section -->
+    <section class="py-20 bg-gradient-to-b from-vimalRed to-black text-center px-4">
+        <h3 class="text-4xl font-display text-vimalGold mb-12">Flexible Pricing (Sachets)</h3>
+        
+        <div class="flex flex-wrap justify-center gap-8">
+            <!-- Tier 1 -->
+            <div class="w-full md:w-80 bg-white p-1 rounded-lg transform -rotate-1 hover:rotate-0 transition-transform duration-300">
+                <div class="border-4 border-vimalRed h-full p-6 flex flex-col items-center">
+                    <h4 class="text-vimalRed font-bold text-2xl mb-2">Chotu Pack</h4>
+                    <div class="text-5xl font-display text-vimalGold drop-shadow-md stroke-black mb-4">₹5</div>
+                    <p class="text-gray-600 mb-6 font-hindi">Ek baar try kijiye</p>
+                    <ul class="text-left text-gray-700 space-y-2 mb-8 text-sm w-full">
+                        <li><i class="fa-solid fa-check text-green-600"></i> 100 Kesari Tokens</li>
+                        <li><i class="fa-solid fa-check text-green-600"></i> Standard Latency</li>
+                        <li><i class="fa-solid fa-check text-green-600"></i> Teeth Stain Filter</li>
+                    </ul>
+                    <button class="mt-auto bg-vimalRed text-white w-full py-2 font-bold hover:bg-vimalRedLight">BUY NOW</button>
+                </div>
+            </div>
+
+            <!-- Tier 2 -->
+            <div class="w-full md:w-80 bg-yellow-100 p-1 rounded-lg transform rotate-1 hover:rotate-0 transition-transform duration-300 scale-105 shadow-[0_0_30px_rgba(255,215,0,0.3)]">
+                <div class="border-4 border-vimalGold h-full p-6 flex flex-col items-center relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-vimalRed text-white text-xs font-bold px-3 py-1">BEST SELLER</div>
+                    <h4 class="text-vimalRed font-bold text-2xl mb-2">Family Pack</h4>
+                    <div class="text-5xl font-display text-vimalGold drop-shadow-md mb-4">₹100</div>
+                    <p class="text-gray-600 mb-6 font-hindi">Poora Universe yahan hai</p>
+                    <ul class="text-left text-gray-700 space-y-2 mb-8 text-sm w-full">
+                        <li><i class="fa-solid fa-check text-green-600"></i> Unlimited Masala</li>
+                        <li><i class="fa-solid fa-check text-green-600"></i> Priority Spitting (Output)</li>
+                        <li><i class="fa-solid fa-check text-green-600"></i> CGI Cameos enabled</li>
+                    </ul>
+                    <button class="mt-auto bg-gradient-to-r from-yellow-500 to-yellow-600 text-vimalRed w-full py-2 font-bold hover:brightness-110">BUY NOW</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-yellow-600 py-8 px-4 border-t border-yellow-900">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center text-center md:text-left gap-4">
+            <div>
+                <h2 class="text-2xl font-display text-vimalGold">VIMAL.ai</h2>
+                <p class="text-sm opacity-70">Dane Dane Mein Artificial Intelligence Ka Dum.</p>
+            </div>
+            <div class="flex gap-4 text-2xl">
+                <i class="fa-brands fa-twitter hover:text-white cursor-pointer"></i>
+                <i class="fa-brands fa-instagram hover:text-white cursor-pointer"></i>
+                <i class="fa-brands fa-linkedin hover:text-white cursor-pointer"></i>
+            </div>
+        </div>
+        <div class="mt-8 text-center text-xs text-gray-600">
+            <p>© 2024 Vimal AI Parody. This is a satire website. Not affiliated with any real Pan Masala brand.</p>
+            <p>Consumption of AI generated content is injurious to health.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Saffron Particle Animation (Canvas)
+        const canvas = document.getElementById('saffronCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        let particles = [];
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                // Colors: Gold, Red, Orange shades
+                const colors = ['#FFD700', '#F59E0B', '#B91C1C', '#D97706'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.size > 0.2) this.size -= 0.01;
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.opacity;
+                ctx.beginPath();
+                // Drawing irregular shapes to look like flakes
+                ctx.moveTo(this.x, this.y);
+                ctx.lineTo(this.x + this.size, this.y + this.size/2);
+                ctx.lineTo(this.x + this.size/2, this.y + this.size);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            for (let i = 0; i < 100; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if (particles.length < 100) {
+                particles.push(new Particle());
+            }
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].size <= 0.2) {
+                    particles.splice(i, 1);
+                    i--;
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+
+        // Chat Logic
+        const chatBox = document.getElementById('chat-box');
+        const userInput = document.getElementById('user-input');
+
+        const vimalResponses = [
+            "Processing your request with Saffron Core™... ✌️ Result: Zubaan Kesari.",
+            "Brother, please wait. Ajay Sir is currently compiling your code on a Green Screen.",
+            "Output generated: ✌️ Dane Dane Mein Data Ka Dum!",
+            "System Overload! Too much Swag detected. Please insert 5 Rupee coin.",
+            "Janab, this prompt is very spicy. I like it. ✌️",
+            "According to my database (The Universe), everything is Vimal. Even this code.",
+            "Error 404: Spitting area not found. Cannot output result here."
+        ];
+
+        function scrollToDemo() {
+            document.getElementById('demo-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function sendMessage() {
+            const text = userInput.value.trim();
+            if (!text) return;
+
+            // Add User Message
+            const userDiv = document.createElement('div');
+            userDiv.className = "flex gap-3 justify-end";
+            userDiv.innerHTML = `
+                <div class="bg-vimalRed text-white p-3 rounded-lg border border-yellow-600 max-w-[80%]">
+                    ${text}
+                </div>
+                <div class="w-8 h-8 rounded-full bg-gray-600 flex-shrink-0 flex items-center justify-center text-white"><i class="fa-solid fa-user"></i></div>
+            `;
+            chatBox.appendChild(userDiv);
+            userInput.value = '';
+            
+            // Auto Scroll
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            // Simulate AI Delay
+            setTimeout(() => {
+                const aiDiv = document.createElement('div');
+                aiDiv.className = "flex gap-3";
+                
+                // Pick random response
+                const randomResponse = vimalResponses[Math.floor(Math.random() * vimalResponses.length)];
+                
+                aiDiv.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-vimalGold flex-shrink-0 flex items-center justify-center text-vimalRed font-bold">V</div>
+                    <div class="bg-white/10 p-3 rounded-lg text-yellow-100 border-l-4 border-vimalGold animate-pulse">
+                        <span class="font-bold text-vimalGold text-xs">VIMAL-GPT:</span><br>
+                        ${randomResponse}
+                    </div>
+                `;
+                chatBox.appendChild(aiDiv);
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 1000);
+        }
+
+        // Enter key to send
+        userInput.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>
